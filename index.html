@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMM PRINTING LLC | Premier Printing Services in Miami</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F9F5EB', 
+                        secondary: '#FFA500', 
+                        accent: '#E69500', 
+                        dark: '#1A1A1A',
+                        text: '#4A4A4A',
+                        surface: '#FFFFFF'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"DM Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?q=80&w=2832&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .hover-card-shadow {
+            transition: all 0.3s ease;
+        }
+
+        .hover-card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #FFA500;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #FFA500;
+            ring: 2px solid rgba(255, 165, 0, 0.2);
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #F9F5EB; 
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #D1D5DB; 
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9CA3AF; 
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans text-text bg-primary antialiased overflow-x-hidden">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-surface/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                        </svg>
+                    </div>
+                    <span class="font-serif font-bold text-xl text-dark tracking-wide">CMM PRINTING</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-dark font-medium text-sm uppercase tracking-wider hover:text-secondary transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-dark font-medium text-sm uppercase tracking-wider hover:text-secondary transition-colors">About</a>
+                    <a href="#services" class="nav-link text-dark font-medium text-sm uppercase tracking-wider hover:text-secondary transition-colors">Services</a>
+                    <a href="#process" class="nav-link text-dark font-medium text-sm uppercase tracking-wider hover:text-secondary transition-colors">Process</a>
+                    <button onclick="openModal()" class="bg-secondary text-white px-6 py-2.5 rounded-full font-medium hover:bg-accent transition-all transform hover:scale-105 shadow-lg">
+                        Get a Quote
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-dark hover:text-secondary focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-lg">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-dark hover:text-secondary hover:bg-gray-50 rounded-md">Home</a>
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-dark hover:text-secondary hover:bg-gray-50 rounded-md">About</a>
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-dark hover:text-secondary hover:bg-gray-50 rounded-md">Services</a>
+                <a href="#process" class="block px-3 py-2 text-base font-medium text-dark hover:text-secondary hover:bg-gray-50 rounded-md">Process</a>
+                <button onclick="openModal()" class="w-full text-left px-3 py-2 text-base font-medium text-secondary font-bold">Get a Quote</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-screen flex items-center justify-center hero-bg">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white z-10">
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight animate-fade-in-up">
+                Defining Excellence <br> in Every Impression
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto animate-fade-in-up" style="animation-delay: 0.2s;">
+                CMM Printing LLC transforms your ideas into tangible reality with precision, speed, and premium quality support activities based in the heart of Miami.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style="animation-delay: 0.4s;">
+                <button onclick="openModal()" class="bg-secondary text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-accent transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                    Request Consultation
+                </button>
+                <a href="#about" class="bg-white/10 backdrop-blur-sm border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-dark transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                    Explore Our Firm
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-100">
+                <div class="p-4 reveal">
+                    <p class="font-serif text-4xl font-bold text-secondary mb-2">100%</p>
+                    <p class="text-sm font-bold uppercase tracking-wide text-gray-500">Quality Guarantee</p>
+                </div>
+                <div class="p-4 reveal">
+                    <p class="font-serif text-4xl font-bold text-secondary mb-2">Miami</p>
+                    <p class="text-sm font-bold uppercase tracking-wide text-gray-500">Locally Operated</p>
+                </div>
+                <div class="p-4 reveal">
+                    <p class="font-serif text-4xl font-bold text-secondary mb-2">24/7</p>
+                    <p class="text-sm font-bold uppercase tracking-wide text-gray-500">Online Support</p>
+                </div>
+                <div class="p-4 reveal">
+                    <p class="font-serif text-4xl font-bold text-secondary mb-2">Eco</p>
+                    <p class="text-sm font-bold uppercase tracking-wide text-gray-500">Friendly Options</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-primary relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-secondary/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-secondary/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 reveal">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-20 h-20 border-t-4 border-l-4 border-secondary rounded-tl-3xl"></div>
+                        <img src="main1.jpg" alt="Printing Process" class="rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                        <div class="absolute -bottom-8 -right-8 bg-white p-6 rounded-xl shadow-xl hidden md:block max-w-xs">
+                            <p class="font-serif text-xl italic text-dark">"Print is the physical embodiment of your brand's soul."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-1 lg:order-2 reveal">
+                    <h4 class="text-secondary font-bold tracking-widest uppercase text-sm mb-4">About CMM Printing LLC</h4>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-dark mb-8 leading-tight">We Bring Visual Concepts to Physical Reality</h2>
+                    
+                    <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
+                        <p>
+                            Located in the vibrant district of Miami, CMM Printing LLC stands as a pillar of reliability and innovation in the printing support activities sector. We do not just put ink on paper; we engineer visual experiences that resonate with your audience and elevate your corporate identity.
+                        </p>
+                        <p>
+                            Our facility at 3100 NW 7th Ave is equipped with state-of-the-art technology, allowing us to handle complex projects ranging from large-format commercial displays to intricate boutique packaging. We pride ourselves on a workflow that combines the artisanal touch of traditional craftsmanship with the efficiency of modern digital solutions.
+                        </p>
+                        <p>
+                            Whether you are a startup looking to make a bold first impression or an established corporation maintaining brand consistency, our dedicated team ensures that every sheet, banner, and brochure meets the highest standards of excellence.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <button onclick="openModal()" class="text-dark font-bold border-b-2 border-secondary hover:text-secondary transition-colors pb-1">
+                            Start Your Project &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h4 class="text-secondary font-bold tracking-widest uppercase text-sm mb-4">Our Expertise</h4>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-dark mb-6">Comprehensive Printing Solutions</h2>
+                <p class="text-gray-500 text-lg">We offer a diverse range of support activities tailored to meet the dynamic needs of modern businesses.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="group bg-primary p-10 rounded-2xl hover-card-shadow border border-transparent hover:border-secondary/20 relative overflow-hidden reveal">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-8 shadow-sm text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-dark mb-4">Commercial Offset Printing</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Ideal for high-volume projects, our offset printing ensures crisp, consistent quality across thousands of copies. We utilize premium plates and inks to deliver magazines, catalogs, and corporate reports that command attention.
+                    </p>
+                    <a href="#contact" onclick="openModal()" class="inline-flex items-center text-sm font-bold text-dark group-hover:text-secondary transition-colors">
+                        Learn more <span class="ml-2">&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="group bg-primary p-10 rounded-2xl hover-card-shadow border border-transparent hover:border-secondary/20 relative overflow-hidden reveal">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-8 shadow-sm text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-dark mb-4">Large Format Solutions</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Make a massive impact with our large format capabilities, perfect for trade shows, building wraps, and outdoor signage. We use weather-resistant materials and UV-cured inks to ensure your message stands tall against the Miami elements.
+                    </p>
+                    <a href="#contact" onclick="openModal()" class="inline-flex items-center text-sm font-bold text-dark group-hover:text-secondary transition-colors">
+                        Learn more <span class="ml-2">&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-primary p-10 rounded-2xl hover-card-shadow border border-transparent hover:border-secondary/20 relative overflow-hidden reveal">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-8 shadow-sm text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-dark mb-4">Design & Pre-Press Support</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Our technical support goes beyond printing; we assist with file preparation, color correction, and layout optimization. We ensure your digital assets are perfectly primed for production to avoid costly errors and delays.
+                    </p>
+                    <a href="#contact" onclick="openModal()" class="inline-flex items-center text-sm font-bold text-dark group-hover:text-secondary transition-colors">
+                        Learn more <span class="ml-2">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h4 class="text-secondary font-bold tracking-widest uppercase text-sm mb-4">Why Choose CMM Printing</h4>
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-8">Distinct Advantages of Our Partnership</h2>
+                    <p class="text-gray-400 text-lg mb-8">
+                        In a competitive market, the details matter. We align our operational strengths with your business goals to deliver superior value.
+                    </p>
+                    <div class="flex gap-4">
+                        <button onclick="openModal()" class="bg-secondary text-white px-8 py-3 rounded-full font-bold hover:bg-white hover:text-dark transition-all">Contact Us</button>
+                    </div>
+                </div>
+
+                <div class="space-y-8 reveal">
+                    <div class="flex gap-6">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-secondary border border-white/20">
+                            <span class="font-serif font-bold text-xl">01</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold mb-2">Technological Precision</h3>
+                            <p class="text-gray-400">We invest in the latest print technology, ensuring color accuracy that strictly adheres to your brand guidelines, eliminating variance and enhancing professionalism.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-secondary border border-white/20">
+                            <span class="font-serif font-bold text-xl">02</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold mb-2">Rapid Turnaround</h3>
+                            <p class="text-gray-400">Understanding the fast-paced Miami market, we have optimized our workflow to deliver urgent projects without compromising on the structural integrity or finish of the product.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-secondary border border-white/20">
+                            <span class="font-serif font-bold text-xl">03</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold mb-2">Consultative Approach</h3>
+                            <p class="text-gray-400">We are not just vendors; we are partners. We provide material recommendations and structural design advice to optimize costs while maximizing impact.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="py-24 bg-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h4 class="text-secondary font-bold tracking-widest uppercase text-sm mb-4">Our Workflow</h4>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-dark">From File to Final Product</h2>
+            </div>
+
+            <div class="relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 -translate-y-1/2 z-0"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg text-center reveal">
+                        <div class="w-16 h-16 bg-dark text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold border-4 border-primary">1</div>
+                        <h3 class="font-serif text-2xl font-bold text-dark mb-4">Consultation & Proofing</h3>
+                        <p class="text-gray-600">We review your objectives and files. A digital or physical proof is generated to ensure the design, layout, and colors meet your expectations before mass production.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-lg text-center reveal">
+                        <div class="w-16 h-16 bg-secondary text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold border-4 border-primary">2</div>
+                        <h3 class="font-serif text-2xl font-bold text-dark mb-4">Precision Production</h3>
+                        <p class="text-gray-600">Once approved, your project enters our production floor. Our master technicians manage the machinery to ensure flawless execution and finishing touches.</p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-lg text-center reveal">
+                        <div class="w-16 h-16 bg-dark text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold border-4 border-primary">3</div>
+                        <h3 class="font-serif text-2xl font-bold text-dark mb-4">Quality Check & Delivery</h3>
+                        <p class="text-gray-600">Every item undergoes a rigorous quality inspection. After passing checks, we package your order securely and coordinate prompt delivery or pickup in Miami.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="bg-secondary/10 rounded-3xl p-12 md:p-20 relative overflow-hidden reveal">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-secondary/10 rounded-full -mr-32 -mt-32"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/10 rounded-full -ml-32 -mb-32"></div>
+                
+                <div class="relative z-10">
+                    <h2 class="font-serif text-4xl font-bold text-dark mb-6">Ready to Elevate Your Brand?</h2>
+                    <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Let's discuss how CMM Printing LLC can support your business goals with high-quality print materials.</p>
+                    <button onclick="openModal()" class="bg-secondary text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-accent transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        Get Your Free Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white pt-20 pb-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white">
+                            <span class="font-serif font-bold">C</span>
+                        </div>
+                        <span class="font-serif font-bold text-xl tracking-wide">CMM PRINTING</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Your trusted partner for professional printing and related support activities in Miami. Quality driven, customer focused.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-6">Services</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#" class="hover:text-secondary transition-colors">Offset Printing</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Digital Printing</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Large Format</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Packaging Solutions</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-6">Company</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><a href="#about" class="hover:text-secondary transition-colors">About Us</a></li>
+                        <li><a href="#process" class="hover:text-secondary transition-colors">Our Process</a></li>
+                        <li><a href="#" class="hover:text-secondary transition-colors">Sustainability</a></li>
+                        <li><a href="#" onclick="openModal()" class="hover:text-secondary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold mb-6">Contact Info</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 flex-shrink-0 text-secondary">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                            </svg>
+                            <span>3100 NW 7TH Ave<br>Miami, FL 33127</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 flex-shrink-0 text-secondary">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                            </svg>
+                            <a href="mailto:main@cmmprinting.info" class="hover:text-white transition-colors">main@cmmprinting.info</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">© 2024 CMM PRINTING LLC. All rights reserved.</p>
+                <div class="flex gap-6 text-gray-500 text-sm">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 modal-overlay" onclick="closeModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up">
+                <div class="bg-primary p-6 border-b border-gray-100 flex justify-between items-center">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-dark">Get in Touch</h3>
+                        <p class="text-sm text-gray-500">Fill out the form below to start your project.</p>
+                    </div>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-dark transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="p-8">
+                    <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-bold text-dark mb-2">Full Name</label>
+                            <input type="text" id="name" required class="form-input" placeholder="John Doe">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-bold text-dark mb-2">Email Address</label>
+                            <input type="email" id="email" required class="form-input" placeholder="john@example.com">
+                        </div>
+
+                        <div>
+                            <label for="service" class="block text-sm font-bold text-dark mb-2">Service Interest</label>
+                            <select id="service" class="form-input bg-white">
+                                <option>General Inquiry</option>
+                                <option>Offset Printing</option>
+                                <option>Large Format</option>
+                                <option>Design Services</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-dark mb-2">Message</label>
+                            <textarea id="message" rows="4" required class="form-input resize-none" placeholder="Tell us about your project requirements..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-secondary text-white font-bold py-3 rounded-lg hover:bg-accent transition-colors shadow-md hover:shadow-lg">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-[110] hidden">
+        <div class="absolute inset-0 modal-overlay"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-sm p-4">
+            <div class="bg-white rounded-2xl shadow-2xl p-8 text-center animate-fade-in-up">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-dark mb-2">Thank You!</h3>
+                <p class="text-gray-600 mb-6">Your message has been sent successfully. Our team will review your inquiry and respond shortly via email.</p>
+                <button onclick="closeSuccessModal()" class="w-full bg-dark text-white font-bold py-3 rounded-lg hover:bg-gray-800 transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const contactModal = document.getElementById('contactModal');
+        const successModal = document.getElementById('successModal');
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const contactForm = document.getElementById('contactForm');
+
+        function openModal() {
+            contactModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            contactModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            closeModal();
+            successModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            contactForm.reset();
+        }
+
+        function closeSuccessModal() {
+            successModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.add('bg-white/95');
+                navbar.classList.remove('bg-surface/90');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('bg-white/95');
+                navbar.classList.add('bg-surface/90');
+            }
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+
+        function checkReveal() {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((element) => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkReveal);
+        window.addEventListener('load', checkReveal);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                mobileMenu.classList.add('hidden'); 
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
